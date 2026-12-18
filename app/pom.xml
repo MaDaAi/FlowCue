@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>app.flowcue</groupId>
+        <artifactId>flowcue-parent</artifactId>
+        <version>0.1.0</version>
+    </parent>
+    <artifactId>flowcue-app</artifactId>
+    <name>FlowCue App</name>
+
+    <properties>
+        <main.class>app.flowcue.app.Launcher</main.class>
+    </properties>
+
+    <dependencies>
+        <dependency><groupId>app.flowcue</groupId><artifactId>flowcue-core</artifactId></dependency>
+        <dependency><groupId>app.flowcue</groupId><artifactId>flowcue-persistence</artifactId></dependency>
+        <dependency><groupId>app.flowcue</groupId><artifactId>flowcue-security</artifactId></dependency>
+        <dependency><groupId>app.flowcue</groupId><artifactId>flowcue-music</artifactId></dependency>
+        <dependency><groupId>app.flowcue</groupId><artifactId>flowcue-platform</artifactId></dependency>
+        <dependency><groupId>app.flowcue</groupId><artifactId>flowcue-analytics</artifactId></dependency>
+        <dependency><groupId>org.openjfx</groupId><artifactId>javafx-controls</artifactId></dependency>
+        <dependency><groupId>org.openjfx</groupId><artifactId>javafx-media</artifactId></dependency>
+        <dependency><groupId>org.mockito</groupId><artifactId>mockito-core</artifactId><scope>test</scope></dependency>
+    </dependencies>
+
+    <build>
+        <finalName>flowcue</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>${main.class}</mainClass>
+                            <addClasspath>true</addClasspath>
+                            <classpathPrefix>lib/</classpathPrefix>
+                        </manifest>
+                        <manifestEntries>
+                            <Implementation-Title>FlowCue</Implementation-Title>
+                            <Implementation-Version>${project.version}</Implementation-Version>
+                            <Enable-Native-Access>ALL-UNNAMED</Enable-Native-Access>
+                        </manifestEntries>
+                    </archive>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>copy-libs</id>
+                        <phase>package</phase>
+                        <goals><goal>copy-dependencies</goal></goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/lib</outputDirectory>
+                            <includeScope>runtime</includeScope>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
