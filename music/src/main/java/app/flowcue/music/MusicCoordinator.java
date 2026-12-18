@@ -158,6 +158,10 @@ public final class MusicCoordinator {
             throws MusicException {
         boolean canRead = provider.supports(MusicCapability.PLAYBACK_STATE);
         if (!canRead) {
+            if (!provider.supports(MusicCapability.RESUME)) {
+                return Outcome.ok(Kind.KEPT, provider.displayName()
+                        + " can't start music by itself. Press play in your music app.");
+            }
             provider.resume(null);
             return Outcome.ok(Kind.STARTED, "Sent play to your media app");
         }
@@ -258,6 +262,9 @@ public final class MusicCoordinator {
         if (behavior == BreakMusicBehavior.UNMANAGED || behavior == BreakMusicBehavior.CONTINUE
                 || provider instanceof NoMusicProvider) {
             return Outcome.ok(Kind.KEPT, behavior == BreakMusicBehavior.CONTINUE ? "Music keeps playing" : "Music left alone");
+        }
+        if (!provider.supports(MusicCapability.PAUSE)) {
+            return Outcome.ok(Kind.KEPT, provider.displayName() + " can't pause automatically");
         }
         Optional<Outcome> blocked = checkBackoff();
         if (blocked.isPresent()) {
@@ -375,7 +382,7 @@ public final class MusicCoordinator {
             Optional<PlaybackState> state = provider.supports(MusicCapability.PLAYBACK_STATE)
                     ? provider.playbackState() : Optional.empty();
             state.ifPresent(this::rememberState);
-            if (behavior == EndMusicBehavior.PAUSE) {
+            if (behavior == EndMusicBehavior.PAUSE && provider.supports(MusicCapability.PAUSE)) {
                 boolean playing = state.map(PlaybackState::playing).orElse(true);
                 if (playing && !(applied == BreakMusicBehavior.PAUSE && pausedByUs)) {
                     provider.pause();

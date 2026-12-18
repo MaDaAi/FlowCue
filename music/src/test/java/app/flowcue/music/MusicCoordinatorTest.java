@@ -239,6 +239,15 @@ class MusicCoordinatorTest {
     }
 
     @Test
+    void toggleOnlyProviderIsNeverToggledAutomatically() {
+        fake.caps = EnumSet.of(MusicCapability.NEXT, MusicCapability.PREVIOUS);
+        assertEquals(KEPT, coord.onFocusStart(prefs(PlaybackPreference.SMART_RESUME)).kind());
+        assertEquals(KEPT, coord.onBreakStart(BreakMusicBehavior.PAUSE, prefs(PlaybackPreference.SMART_RESUME)).kind());
+        assertEquals(KEPT, coord.onSessionEnd(EndMusicBehavior.PAUSE).kind());
+        assertTrue(fake.calls.isEmpty());
+    }
+
+    @Test
     void noMusicProviderIsHarmless() {
         coord.setProvider(NoMusicProvider.INSTANCE);
         assertEquals(SKIPPED, coord.onFocusStart(prefs(PlaybackPreference.SMART_RESUME)).kind());

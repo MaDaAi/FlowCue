@@ -1,0 +1,14 @@
+[project]
+name = "flowcue-tools"
+version = "0.1.0"
+description = "Optional Python utilities for the FlowCue desktop app"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+windows-media = ["winrt-Windows.Media.Control>=3.2", "winrt-Windows.Foundation>=3.2"]
+test = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
