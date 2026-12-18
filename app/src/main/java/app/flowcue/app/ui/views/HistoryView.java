@@ -76,6 +76,11 @@ public final class HistoryView implements View {
         table.setPlaceholder(Ui.label("No sessions in this range.", "muted"));
         table.getSelectionModel().setSelectionMode(javafx.scene.control.SelectionMode.MULTIPLE);
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        ctx.session.lastSummaryProperty().addListener((o, a, s) -> {
+            if (s != null && root.getScene() != null) {
+                reload();
+            }
+        });
 
         root.getChildren().addAll(Ui.label("History", "h1"),
                 Ui.row(8, from, to, Ui.spacer(),

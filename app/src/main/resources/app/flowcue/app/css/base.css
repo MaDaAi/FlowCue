@@ -207,3 +207,5 @@
 .dialog-pane { -fx-background-color: -fc-surface; }
 .dialog-pane .header-panel { -fx-background-color: -fc-elevated; }
 .dialog-pane .label { -fx-text-fill: -fc-text; }
+.dialog-pane > .content.label { -fx-wrap-text: true; }
+.dialog-pane > .button-bar .button { -fx-min-width: 110; }

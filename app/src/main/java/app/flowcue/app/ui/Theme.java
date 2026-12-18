@@ -93,6 +93,8 @@ public final class Theme {
         }
         pane.getStylesheets().setAll(BASE, isDark(current) ? DARK : LIGHT);
         pane.setStyle(rootStyle(current));
+        pane.setMinWidth(Math.max(pane.getMinWidth(), 460));
+        pane.setMinHeight(javafx.scene.layout.Region.USE_PREF_SIZE);
     }
 
     public static ThemeMode mode() {

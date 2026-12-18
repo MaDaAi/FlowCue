@@ -157,6 +157,8 @@ public final class FlowCueApp extends Application {
     }
 
     private void afterStart() {
+        long readyMs = System.currentTimeMillis() - java.lang.management.ManagementFactory.getRuntimeMXBean().getStartTime();
+        LOG.info("UI ready " + readyMs + " ms after process start");
         Optional<ActiveCheckpoint> cp = ctx.session.pendingRecovery();
         if (cp.isPresent()) {
             if (!ctx.settings().recoverSessions) {

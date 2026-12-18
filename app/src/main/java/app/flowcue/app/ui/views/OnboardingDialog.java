@@ -69,6 +69,7 @@ public final class OnboardingDialog {
         ButtonType skip = new ButtonType("Skip", ButtonBar.ButtonData.CANCEL_CLOSE);
         d.getDialogPane().getButtonTypes().addAll(skip, start);
         Theme.styleDialog(d.getDialogPane());
+        ((javafx.scene.control.Button) d.getDialogPane().lookupButton(start)).setMinWidth(150);
 
         var result = d.showAndWait();
         boolean save = result.isPresent() && result.get() == start;
