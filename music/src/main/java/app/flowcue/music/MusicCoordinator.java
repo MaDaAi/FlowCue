@@ -456,7 +456,7 @@ public final class MusicCoordinator {
 
     private static boolean isFatal(MusicException e) {
         return switch (e.reason()) {
-            case NOT_CONNECTED, NEEDS_SETUP, AUTH_EXPIRED, REVOKED, PREMIUM_REQUIRED, NOT_ALLOWLISTED,
+            case NOT_CONNECTED, NEEDS_SETUP, MEDIA_BRIDGE_MISSING, AUTH_EXPIRED, REVOKED, PREMIUM_REQUIRED, NOT_ALLOWLISTED,
                  RATE_LIMITED, QUOTA_EXCEEDED, NETWORK -> true;
             default -> false;
         };

@@ -241,6 +241,15 @@ public final class FocusEngine {
         fire(events);
     }
 
+    /** Writes a recovery checkpoint now (e.g. before the app quits). */
+    public void flush() {
+        synchronized (this) {
+            if (state != FocusState.OFF) {
+                checkpoint(true);
+            }
+        }
+    }
+
     // ------------------------------------------------------------------ recovery
 
     public Optional<ActiveCheckpoint> pendingRecovery() {

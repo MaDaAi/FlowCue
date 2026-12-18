@@ -1,0 +1,16 @@
+.root {
+    -fc-bg: #101216;
+    -fc-surface: #1C2026;
+    -fc-elevated: #252A31;
+    -fc-border: #2E343C;
+    -fc-accent: #A7E8BC;
+    -fc-accent-soft: rgba(167, 232, 188, 0.14);
+    -fc-on-accent: #0E1A13;
+    -fc-text: #F5F7FA;
+    -fc-text-2: #9DA7AE;
+    -fc-text-3: #6C757C;
+    -fc-break: #F2C879;
+    -fc-break-soft: rgba(242, 200, 121, 0.15);
+    -fc-error: #F29E9E;
+    -fc-error-soft: rgba(242, 158, 158, 0.15);
+}

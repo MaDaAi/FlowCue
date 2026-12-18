@@ -82,13 +82,16 @@ public final class WindowsMediaSessionProvider implements MusicProvider {
 
     private JsonNode call(String command, ObjectNode input) throws MusicException {
         if (python == null) {
-            throw new MusicException(MusicErrorReason.NEEDS_SETUP, "Python media bridge unavailable");
+            throw new MusicException(MusicErrorReason.MEDIA_BRIDGE_MISSING);
         }
         PythonRunner.Result r = python.run(command, input, TIMEOUT);
         if (!r.ok()) {
             lastError = r.error();
-            throw new MusicException(r.error() != null && r.error().contains("No media app")
-                    ? MusicErrorReason.NO_DEVICE : MusicErrorReason.UNKNOWN, r.error());
+            String err = r.error() == null ? "" : r.error();
+            MusicErrorReason reason = err.contains("No media app") ? MusicErrorReason.NO_DEVICE
+                    : err.contains("pip install") || err.contains("only available on Windows")
+                    ? MusicErrorReason.MEDIA_BRIDGE_MISSING : MusicErrorReason.UNKNOWN;
+            throw new MusicException(reason, reason == MusicErrorReason.UNKNOWN ? err : null);
         }
         lastError = null;
         return r.result();

@@ -47,6 +47,8 @@ public final class AppSettings implements Cloneable {
     public String spotifyClientId = null;
     public int spotifyRedirectPort = 8765;
     public String localMusicFolder = null;
+    public boolean localShuffle = false;
+    public String systemMediaAppId = null;
 
     // Focus
     public SessionMode defaultMode = SessionMode.OPEN_ENDED;

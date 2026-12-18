@@ -4,6 +4,7 @@ package app.flowcue.music;
 public enum MusicErrorReason {
     NOT_CONNECTED("Music service isn't connected. Connect it under Music."),
     NEEDS_SETUP("Add your Spotify Client ID under Music before connecting."),
+    MEDIA_BRIDGE_MISSING("The Windows media session needs Python 3.12+ and its media package. See Troubleshooting."),
     AUTH_EXPIRED("Your music sign-in expired. Please reconnect."),
     AUTH_CANCELLED("Sign-in was cancelled."),
     REVOKED("FlowCue's access was revoked. Reconnect to continue."),
