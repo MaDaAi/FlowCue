@@ -1,0 +1,20 @@
+{
+  "_comment": "Example of the settings document FlowCue stores in its local database (preferences table, key app.settings). Contains no secrets: tokens are kept in the OS credential store. Edit settings in the app, not by hand.",
+  "onboardingComplete": true,
+  "theme": "DARK",
+  "accentColor": "#A7E8BC",
+  "musicProvider": "spotify",
+  "spotifyClientId": "your-own-spotify-client-id",
+  "spotifyRedirectPort": 8765,
+  "playback": "SMART_RESUME",
+  "breakMusic": "PAUSE",
+  "endMusic": "CONTINUE",
+  "defaultMode": "OPEN_ENDED",
+  "focusMinutes": 50,
+  "breakMinutes": 10,
+  "sleepBehavior": "PAUSE",
+  "restrictionLevel": "MUSIC_ONLY",
+  "globalShortcuts": false,
+  "shortcuts": { "toggleFocus": "Ctrl+Alt+F", "takeBreak": "Ctrl+Alt+B", "endSession": "Ctrl+Alt+E",
+                 "playPause": "Ctrl+Alt+P", "toggleWidget": "Ctrl+Alt+W", "openApp": "Ctrl+Alt+O" }
+}
