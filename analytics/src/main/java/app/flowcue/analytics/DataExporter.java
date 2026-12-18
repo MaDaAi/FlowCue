@@ -200,6 +200,7 @@ public final class DataExporter {
         for (SessionRecord s : sessions) {
             ObjectNode n = arr.addObject();
             n.put("startedAt", s.startedAt().toEpochMilli());
+            n.put("startedLocal", s.startedAt().atZone(zone).toLocalDateTime().toString());
             n.put("focusMillis", s.focusMillis());
             n.put("breakMillis", s.breakMillis());
             n.put("status", s.status().name());

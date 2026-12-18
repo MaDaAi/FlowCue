@@ -8,18 +8,18 @@ The repository was empty when work began. The **initial audit** is the first com
 
 | Status | Initial | Final |
 |---|---|---|
-| PASS | 102 | 107 |
-| FAIL | 2 | 1 |
+| PASS | 101 | 107 |
+| FAIL | 3 | 1 |
 | PARTIAL | 21 | 19 |
 | BLOCKED | 4 | 4 |
 | NOT APPLICABLE | 1 | 1 |
 | NOT TESTED | 20 | 18 |
 | **Total** | 150 | 150 |
 
-- Verified failures/partials repaired: **5**
+- Verified failures/partials repaired: **6**
 - Remaining FAIL: **1**; remaining BLOCKED (external): **4**
-- Overall verified readiness (PASS / 150): initial **68.0%**, final **71.3%**
-- Applicable-check readiness (PASS / (150 − N/A)): initial **68.5%**, final **71.8%**
+- Overall verified readiness (PASS / 150): initial **67.3%**, final **71.3%**
+- Applicable-check readiness (PASS / (150 − N/A)): initial **67.8%**, final **71.8%**
 - N/A justification: DT-15, macOS/Linux native adapters are outside the Windows-first release scope (spec §10). It is not counted as passing.
 
 ## Repairs made after the initial audit
@@ -29,6 +29,7 @@ The repository was empty when work began. The **initial audit** is the first com
 - **CORE-18** Onboarding is short and skippable: Radio buttons looked like checkboxes and labels truncated; restyled and widened
 - **UX-11** Insights charts and heatmap: Render crash fixed
 - **UX-15** Background errors handled in UI: Consumer exceptions now caught and logged
+- **TQ-02** Python tests pass: Java now sends local times; UTC fallback
 
 Checked for the first time during the walk-through (not counted as repairs):
 
@@ -177,11 +178,11 @@ Columns: ID · Category · Check · Expected · Verification · Evidence · Init
 | PR-06 | Performance and reliability | Polling bounded | <=1 req/5s visible, 30s hidden | Code | MusicService.schedulePolling | PASS | Medium | `MusicService.java` | - | Re-run in final suite | **PASS** |
 | PR-07 | Performance and reliability | Persistence failure doesn't stop focus | Events only | Unit test | persistenceFailureNeverBlocksFocus | PASS | High | `FocusEngine.java` | - | Re-run in final suite | **PASS** |
 | TQ-01 | Testing and code quality | Java unit tests pass | All green | mvn test | 124 tests, 0 failures | PASS | High | `*/src/test` | - | Re-run in final suite | **PASS** |
-| TQ-02 | Testing and code quality | Python tests pass | All green | pytest | 10 passed | PASS | Medium | `python/tests` | - | Re-run in final suite | **PASS** |
+| TQ-02 | Testing and code quality | Python tests pass | All green | pytest locally + CI | 12 passed; first CI run caught a missing-tzdata crash on Windows Python, fixed | FAIL | Medium | `python/tests` | Java now sends local times; UTC fallback | Retested: PASS | **PASS** |
 | TQ-03 | Testing and code quality | Deterministic mocked providers | FakeMusicProvider, fake Spotify server | Review | Test sources | PASS | Medium | `music/src/test` | - | Re-run in final suite | **PASS** |
 | TQ-04 | Testing and code quality | Mocked vs real tests distinguished | Documented | Review | TESTING.md | PASS | Low | `TESTING.md` | - | Re-run in final suite | **PASS** |
 | TQ-05 | Testing and code quality | Automated UI tests | TestFX suite | - | None yet | FAIL | Medium | `-` | Add TestFX (roadmap) | Re-run in final suite | **FAIL** |
-| TQ-06 | Testing and code quality | CI workflow | Build/test on 3 OS | Review | .github/workflows/ci.yml (not yet run on GitHub at audit time) | PARTIAL | Medium | `ci.yml` | - | Re-run in final suite | **PARTIAL** |
+| TQ-06 | Testing and code quality | CI workflow | Build/test on 3 OS | Review | First run: Linux + macOS green, Windows failed on Python tests (fixed) | PARTIAL | Medium | `ci.yml` | - | Re-run in final suite | **PARTIAL** |
 | TQ-07 | Testing and code quality | No circular module dependencies | Acyclic | Maven reactor | Reactor order resolves | PASS | Medium | `pom.xml` | - | Re-run in final suite | **PASS** |
 | TQ-08 | Testing and code quality | Compiler warnings enabled | -Xlint:all | Build | pom compilerArgs | PASS | Low | `pom.xml` | - | Re-run in final suite | **PASS** |
 | PK-01 | Packaging and distribution | Self-contained app image with bundled runtime | Runs without Java installed | package.ps1 app-image | dist/FlowCue/FlowCue.exe launched (85 MB) | PASS | High | `package.ps1` | - | Re-run in final suite | **PASS** |

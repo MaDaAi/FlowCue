@@ -151,5 +151,6 @@ class AnalyticsTest {
         JsonNode p = new DataExporter(store, ZONE).pythonPayload(store.sessions.all(), "t");
         assertEquals("Europe/Berlin", p.get("zone").asText());
         assertEquals("Math", p.get("sessions").get(0).get("project").asText());
+        assertEquals("2026-03-02T09:00", p.get("sessions").get(0).get("startedLocal").asText());
     }
 }

@@ -18,7 +18,7 @@ cd python && python -m pytest   # Python tests
 | platform | 6: shortcut parsing and reserved combos, real Win32 hotkey registration (Windows), foreground detection | unit / OS integration |
 | analytics | 7: aggregation by local day/week/month/project/task, empty ranges, goals, CSV safety, JSON export, rules import validation | integration |
 | app | 3: icon rendering, ICO header, data dir override | unit |
-| python | 10: contract, validation, time zones, HTML escaping, subprocess entry point | unit / integration |
+| python | 12: contract, validation, time zones (incl. Pythons without tzdata), HTML escaping, subprocess entry point | unit / integration |
 
 Mocked tests are clearly separated from real integrations: no automated test talks to Spotify.
 Real Spotify verification needs a developer Client ID and is a manual step (see the readiness

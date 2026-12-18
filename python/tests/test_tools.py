@@ -53,8 +53,25 @@ def test_insights_values():
 
 
 def test_insights_respects_time_zone():
+    try:
+        from zoneinfo import ZoneInfo
+        ZoneInfo("Asia/Tokyo")
+    except Exception:
+        pytest.skip("no IANA time-zone database on this Python")
     r = insights.compute({"sessions": sessions()[:1], "zone": "Asia/Tokyo"})
     assert r["bestHour"] == 18  # 09:00 UTC = 18:00 JST
+
+
+def test_local_times_from_java_need_no_tz_database():
+    data = sessions()[:1]
+    data[0]["startedLocal"] = "2026-03-02T18:00:00"
+    r = insights.compute({"sessions": data, "zone": "Asia/Tokyo"})
+    assert r["bestHour"] == 18
+
+
+def test_unknown_zone_falls_back_to_utc():
+    r = insights.compute({"sessions": sessions()[:1], "zone": "Not/AZone"})
+    assert r["bestHour"] == 9
 
 
 def test_insights_empty():
