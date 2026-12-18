@@ -50,8 +50,6 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Install WiX 3
-        run: choco install wixtoolset --version 3.14.1 -y --no-progress
       - name: Build app image and installer
         shell: pwsh
         run: |
